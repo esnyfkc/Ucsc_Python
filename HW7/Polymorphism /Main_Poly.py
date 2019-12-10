@@ -10,6 +10,7 @@ from Star import *
 from Frisbee import *
 from Car import *
 from Square import *
+from Dinosaur import *
 
 # 2 Define constants
 SCREEN_WIDTH = 640
@@ -30,9 +31,10 @@ oResetButton = pygwidgets.TextButton(window,(300, 420), 'Reset star' )
 oStar = Star(window, (240, 240))
 oFrisbee = Frisbee(window, ( 20,20))
 oCar = Car(window, (400,30))
-oSquare = Square(window, (30,400))
+oSquare = Square(window, (30,300))
+oDino   = Dinosaur(window, ( 500,300))
 
-myList = [oStar,oFrisbee,oCar,oSquare]
+myList = [oStar,oFrisbee,oCar,oSquare,oDino]
 
 # 6 - Loop forever
 while True:

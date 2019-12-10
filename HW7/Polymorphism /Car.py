@@ -8,42 +8,33 @@ import random
 class Car():
     def __init__(self, window, loc):
         self.image = pygwidgets.Image(window, loc, 'images/car.png')
-        self.startX = loc[0]
-        self.startY = loc[1]
-        self.x = self.startX
-        self.y = self.startY
         self.rect = self.image.getRect()
-        self.moving = False
-   
 
-    '''def project(self, win_width, win_height, fov, viewer_distance, perspective):
-         self.rect.blit(self.image,(100-(self.image.getRect()/2, 100-(self.image.getRect()/2))))
-       
-        if perspective:
-            factor = fov / (viewer_distance + self.z)
-        else:
-            factor = fov / viewer_distance
-        x = self.x * factor + win_width / 2
-        y = -self.y * factor + win_height / 2
-        return Point3D(x, y, self.z)'''
+        self.newScale = 100
+        self.scaleFactor = 0
         
     def clickedInside(self, mousePoint):
-        if self.rect.collidepoint(mousePoint):
+         clicked =  self.rect.collidepoint(mousePoint)
+         if clicked and self.scaleFactor == 0:
+             self.scaleFactor = 1
             
-            self.nFrames = 10
-            self.moving = True
-
     def update(self):
-        
-        if not self.moving:
+        if self.scaleFactor == 0:
             return
 
+        #Increase the scale as long as the currentscale is less than 200%
+        if(self.scaleFactor >0 and self.newScale <= 200):
+            self.newScale += 10
+            if (self.newScale > 200):
+                self.scaleFactor = -1
+
+        #Decrease the scale as long as the currentscale is greater than 100%
+        if (self.scaleFactor < 0 and self.newScale >= 100):
+            self.newScale -= 10
+            if (self.newScale == 100):
+                self.scaleFactor = 0
         
-        self.image.setLoc((self.x, self.y))
-        self.nFrames = self.nFrames - 1
-        if self.nFrames == 0:
-            self.moving = False
-            self.rect = self.image.getRect()
+        self.image.scale(self.newScale)
 
    
     def draw(self):
