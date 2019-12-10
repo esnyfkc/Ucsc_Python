@@ -20,17 +20,23 @@ clock = pygame.time.Clock()
 
 shapesList = []
 shapeTypesTuple = ('square', 'circle', 'triangle', 'rectangle')
-for i in range(0, N_SHAPES):
-    thisType = random.choice(shapeTypesTuple)
-    if thisType == 'square':
-        oShape = Square(window)
-    elif thisType == 'circle':
-        oShape = Circle(window)
-    elif thisType == 'rectangle':
-        oShape = Rectangle(window)
-    else:  # must be triangle
-        oShape = Triangle(window)
-    shapesList.append(oShape)
+
+def defineShapes():
+    shapesList.clear()
+
+    for i in range(0, N_SHAPES):
+        thisType = random.choice(shapeTypesTuple)
+        if thisType == 'square':
+            oShape = Square(window)
+        elif thisType == 'circle':
+            oShape = Circle(window)
+        elif thisType == 'rectangle':
+            oShape = Rectangle(window)
+        else:  # must be triangle
+            oShape = Triangle(window)
+        shapesList.append(oShape)
+
+defineShapes()
 
 # main loop
 while True:
@@ -46,6 +52,11 @@ while True:
                     thisArea = oShape.getArea()
                     thisType = oShape.getType()
                     print('Clicked on a', thisType,  'whose area is', str(thisArea))
+        
+        if (event.type == KEYDOWN and event.key == pygame.K_SPACE):
+            window.fill(WHITE)
+            defineShapes()
+                    
 
     # draw on the surface object
     window.fill(WHITE)
