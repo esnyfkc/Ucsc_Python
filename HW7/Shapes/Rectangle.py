@@ -14,7 +14,7 @@ class Rectangle():
     def __init__(self, window):
         self.window = window
         self.rwidth = random.randrange(50, 100)
-        self.rheight = random.randrange(10, 150)
+        self.rheight = random.randrange(10, 100)
         self.color = random.choice((RED, GREEN, BLUE))
         self.x = random.randrange(0, 400)
         self.y = random.randrange(0, 400)

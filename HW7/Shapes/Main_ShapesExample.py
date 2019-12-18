@@ -52,7 +52,8 @@ while True:
                     thisArea = oShape.getArea()
                     thisType = oShape.getType()
                     print('Clicked on a', thisType,  'whose area is', str(thisArea))
-        
+
+    #space button for refresh the window
         if (event.type == KEYDOWN and event.key == pygame.K_SPACE):
             window.fill(WHITE)
             defineShapes()
