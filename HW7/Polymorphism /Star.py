@@ -7,7 +7,7 @@ import random
 
 class Star():
     def __init__(self, window, loc):
-        self.image = pygwidgets.Image(window, loc, 'images/Star.png')
+        self.image = pygwidgets.Image(window, loc, 'images/star.png')
         self.startX = loc[0]
         self.startY = loc[1]
         self.x = self.startX

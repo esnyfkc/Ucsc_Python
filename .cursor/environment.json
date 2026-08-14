@@ -1,0 +1,4 @@
+{
+  "name": "UCSC Python Coursework",
+  "install": "pip install --user -r requirements.txt"
+}
